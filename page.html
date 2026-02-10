@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" ng-app="camuPortal">
+<head>
+  <title>My Camu</title>
+
+  <!-- Meta -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="">
+  <meta name="author" content="">
+
+ <!-- vendor combiner css -->
+ 
+ <link rel="stylesheet" href="assets/vendornew.min.css?v=372">
+
+ <!-- MyCamu custom  CSS -->
+ <link rel="stylesheet" href="assets/css/custom.css?v=372">
+ <link rel="manifest" href="assets/manifest.json"/>
+<!-- Disable text selection -->
+<style>
+  @media only screen and (max-width: 600px) {
+    body {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+  }
+  .container-box_view_react {
+    height: 100vw;
+    width: 100vw;
+    padding:0px;
+  }
+</style>
+</head>
+<body ng-class="getBodyClass()" ng-controller="indexctrl" data-ng-init="initTemp()" id="main_page" name="main_page" >
+
+
+  <!--=== Style Switcher ===-->
+
+  <!--<i class="style-switcher-btn fa fa-cogs hidden-xs"></i>-->
+  <!--<div class="style-switcher animated fadeInRight">-->
+  <!--<div class="theme-close"><i class="icon-close"></i></div>-->
+  <!--<div class="theme-heading">Theme Colors</div>-->
+  <!--<ul class="list-unstyled">-->
+  <!--<li class="theme-default theme-active" data-style="default" data-header="light"></li>-->
+  <!--<li class="theme-blue" data-style="blue" data-header="light"></li>-->
+  <!--<li class="theme-orange" data-style="orange" data-header="light"></li>-->
+  <!--<li class="theme-red" data-style="red" data-header="light"></li>-->
+  <!--<li class="theme-light last" data-style="light" data-header="light"></li>-->
+
+  <!--<li class="theme-purple" data-style="purple" data-header="light"></li>-->
+  <!--<li class="theme-aqua" data-style="aqua" data-header="light"></li>-->
+  <!--<li class="theme-brown" data-style="brown" data-header="light"></li>-->
+  <!--<li class="theme-dark-blue" data-style="dark-blue" data-header="light"></li>-->
+  <!--<li class="theme-light-green last" data-style="light-green" data-header="light"></li>-->
+  <!--</ul>-->
+  <!--<div style="margin-bottom:18px;"></div>-->
+  <!--<div class="theme-heading">Layouts</div>-->
+  <!--<div class="text-center">-->
+  <!--<a href="javascript:void(0);" class="btn-u btn-u-green btn-block active-switcher-btn wide-layout-btn">Wide</a>-->
+  <!--<a href="#" class="btn-u btn-u-green btn-block boxed-layout-btn">Boxed</a>-->
+  <!--</div>-->
+  <!--</div>&lt;!&ndash;/style-switcher&ndash;&gt;-->
+  <!--&lt;!&ndash;=== End Style Switcher ===&ndash;&gt;  -->
+
+  <div class="wrapper">
+   <div class="header" ng-show="!$parent.isFromReact">      
+    <div ui-view="menu"></div>
+  </div>
+  <!-- <div ui-view></div> -->
+  <div ui-view="content"></div>
+  <div ui-view="footer" ng-show="!$parent.isFromReact"></div>
+
+  <!--=== Copyright ===-->
+    <!-- <div class="copyright">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">                     
+                    <p>
+                        2014 &copy; Octoze Technologies. All Rights Reserved.
+                        <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a>
+                    </p>
+                </div>
+                <div class="col-md-6">  
+                   
+                </div>
+            </div>
+        </div> 
+      </div> --><!--/copyright--> 
+    </div>
+
+
+  </body>
+  </html>
+<script type="text/javascript" src="assets/vendor.min.js?v=372"></script>
+<script type="text/javascript" src="assets/js/xss-filters.min.js?v=4293847"></script>
+<script src="https://sdk.amazonaws.com/js/aws-sdk-2.279.1.min.js"></script>
+<script src="/app/app.min.js?v=372"></script>
+ 
+ <script src='app/combined.min.js?v=372'></script>
+<!-- The core Firebase JS SDK is always required and must be listed first -->
+<script src="https://www.gstatic.com/firebasejs/8.2.4/firebase-app.js"></script>
+
+<!-- TODO: Add SDKs for Firebase products that you want to use
+     https://firebase.google.com/docs/web/setup#available-libraries -->
+<script src="https://www.gstatic.com/firebasejs/8.2.4/firebase-analytics.js"></script>
+
+
+
+<script src="assets/myCamu-ChatBot-widget/index.umd.js" defer></script>
+
+<!-- Even if single letter, space is changed in below script then new sha256 hash should be added at CSP style-src Otherwise chatbot won't work -->
+<script>
+  window.addEventListener("load", () => {
+    var widgetUrl = `${window.location.origin}/camu_nlp`;
+    // "http://65.0.190.60:8080/ai"
+    window.myCamuChatWidget.config.url = widgetUrl;
+    window.myCamuChatWidget.config.widgetTitle = 'Camu Assistant';
+    window.myCamuChatWidget.config.inputPlaceHolder = 'Ask me anything';
+    window.myCamuChatWidget.config.openOnLoad = false;
+    window.myCamuChatWidget.config.closeOnOutsideClick = false;
+    window.myCamuChatWidget.config.isAngular = true;
+  });
+</script>
+
+
+<!-- Even if single letter, space is changed in below script then new sha256 hash should be added at CSP style-src Otherwise script won't work -->
+<script>
+  if ("serviceWorker" in navigator) {
+    // register service worker
+    navigator.serviceWorker.register("/assets/js/service-worker.js");
+  }
+</script>

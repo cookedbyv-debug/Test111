@@ -1,0 +1,16 @@
+[
+  {
+    "id": "",
+    "name": "Email",
+    "type": "text",
+    "placeholder": "",
+    "visible": true
+  },
+  {
+    "id": "",
+    "name": "pwd",
+    "type": "password",
+    "placeholder": "",
+    "visible": true
+  }
+]
